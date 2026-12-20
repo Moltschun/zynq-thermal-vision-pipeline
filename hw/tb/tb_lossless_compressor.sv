@@ -87,7 +87,7 @@ module tb_lossless_compressor;
 
         exp_fd = $fopen("expected_compressed.hex", "r");
         if (exp_fd == 0) begin
-            $fatal(1, "[TB] Не найден expected_compressed.hex! Сначала запусти: python sim_verify.py generate");
+            $fatal(1, "[TB] Не найден expected_compressed.hex! Сначала запусти: make sim");
         end
         while (!$feof(exp_fd)) begin
             if ($fscanf(exp_fd, "%h\n", tmp_word) == 1) begin
